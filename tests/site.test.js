@@ -1,10 +1,11 @@
 // Run with: npm test
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { milestones } from '../src/data/journey.js'
 import { findPage, notFound, pages } from '../src/data/pages.js'
 import { filters, findProject, projects, relatedProjects } from '../src/data/projects.js'
+import { views } from '../src/features/projects/shopViews.js'
 import { items, splitCart } from '../src/features/projects/splitCart.js'
 
 test('projects have unique addresses, a known status and a real picture or a cover', () => {
@@ -39,4 +40,14 @@ test('the cart demo splits every cart without losing a rupee', () => {
     assert.equal(orders.reduce((s, o) => s + o.total, 0), subtotal - discount + delivery)
     assert.equal(orders.length, new Set(cart.map((i) => i.seller)).size)
   }
+})
+
+test('My Clothing comes first, links to the live demo, and has a desktop and a phone picture of each view', () => {
+  assert.equal(projects[0].slug, 'my-clothing')
+  assert.equal(projects[0].live, 'https://my-clothing-demo.vercel.app')
+  for (const v of views) for (const file of [v.image, v.image.replace('.webp', '-phone.webp')]) assert.ok(existsSync(`public${file}`), file)
+})
+
+test('no mobile number and no old demo link in the source', () => {
+  for (const f of readdirSync('src', { recursive: true }).filter((f) => /\.jsx?$/.test(f))) assert.doesNotMatch(readFileSync(`src/${f}`, 'utf8'), /9[78]\d{8}|my-clothing1/, f)
 })

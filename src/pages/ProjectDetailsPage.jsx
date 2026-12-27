@@ -13,7 +13,7 @@ import NotFoundPage from './NotFoundPage.jsx'
 export default function ProjectDetailsPage() {
   const project = findProject(useParams().slug)
   if (!project) return <NotFoundPage />
-  const { slug, name, kind, status, date, summary, note, stack, code, live, liveLabel, image } = project
+  const { slug, name, kind, status, date, summary, note, stack, code, live, liveLabel, liveNote, image } = project
   const marketplace = slug === 'my-clothing'
 
   return (
@@ -27,9 +27,10 @@ export default function ProjectDetailsPage() {
             {(live || code) && (
               <div className="mt-7 flex flex-wrap gap-3">
                 <ExternalLink href={live} className={buttonClass('sun')}>{liveLabel}</ExternalLink>
-                <ExternalLink href={code} className={buttonClass('line')}>Code on GitHub</ExternalLink>
+                <ExternalLink href={code} className={buttonClass('line')}>Code</ExternalLink>
               </div>
             )}
+            {liveNote && <p className="mt-3 text-haze">{liveNote}</p>}
           </div>
           <dl className="grid grid-cols-[auto_1fr] content-start gap-x-6 gap-y-3">
             <dt className="text-haze">Type</dt><dd>{kind}</dd>
@@ -50,16 +51,25 @@ export default function ProjectDetailsPage() {
         <Text title="My part" text={project.contribution} />
       </div>
 
+      {project.roles && (
+        <div className="wrap mt-14 grid gap-x-10 gap-y-14 md:grid-cols-3">
+          {project.roles.map(([title, items]) => <List key={title} title={title} items={items} />)}
+        </div>
+      )}
+
       {marketplace && <MarketplaceDemo />}
 
-      {project.challenges && (
+      {project.technology && (
         <section className="wrap mt-20 sm:mt-28">
-          <h2 className="text-3xl sm:text-4xl">What was difficult</h2>
-          <dl className={`mt-8 grid gap-x-10 gap-y-8 ${project.challenges.length > 1 ? 'md:grid-cols-3' : 'max-w-2xl'}`}>
-            {project.challenges.map(([title, text]) => <div key={title}><dt className="text-xl font-bold">{title}</dt><dd className="mt-2 text-lg leading-relaxed text-haze">{text}</dd></div>)}
+          <h2 className="text-3xl sm:text-4xl">Technology</h2>
+          <dl className="mt-8 max-w-3xl space-y-4 text-lg leading-relaxed">
+            {project.technology.map(([part, tools]) => <div key={part} className="grid gap-x-6 sm:grid-cols-[8rem_1fr]"><dt className="text-haze">{part}</dt><dd>{tools}</dd></div>)}
           </dl>
         </section>
       )}
+
+      {project.learned && <Points title="What I learned" points={project.learned} />}
+      {project.challenges && <Points title="What was difficult" points={project.challenges} />}
 
       <section className="mt-24 bg-ledge py-16 sm:mt-32 sm:py-24">
         <div className="wrap">
@@ -70,6 +80,17 @@ export default function ProjectDetailsPage() {
         </div>
       </section>
     </article>
+  )
+}
+
+function Points({ title, points }) {
+  return (
+    <section className="wrap mt-20 sm:mt-28">
+      <h2 className="text-3xl sm:text-4xl">{title}</h2>
+      <dl className={`mt-8 grid gap-x-14 gap-y-8 ${points.length > 1 ? 'md:grid-cols-2' : 'max-w-2xl'}`}>
+        {points.map(([name, text]) => <div key={name}><dt className="text-xl font-bold">{name}</dt><dd className="mt-2 text-lg leading-relaxed text-haze">{text}</dd></div>)}
+      </dl>
+    </section>
   )
 }
 

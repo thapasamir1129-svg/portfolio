@@ -1,24 +1,37 @@
 // Every project on the site. The order here is the order on the page.
 // status: 'In progress' | 'Finished practice' | 'Concept'.  type: used by the filter.
 // Leave a field out when there is nothing true to say; its section is then hidden.
+// liveNote is shown beside every link to the live site.
 const GITHUB = 'https://github.com/thapasamir1129-svg'
 
 export const projects = [
   {
-    slug: 'my-clothing', name: 'My Clothing', kind: 'Multi-vendor marketplace', status: 'In progress', type: 'full-stack', featured: true, date: 'Since December 2026',
-    summary: 'A clothing marketplace where many sellers share one shop, with separate areas for customers, sellers and an admin.',
-    image: '/work/customer.jpg', alt: 'My Clothing home page with a winter collection banner and clothing categories',
+    slug: 'my-clothing', name: 'My Clothing', kind: 'Multi-vendor marketplace demo', status: 'In progress', type: 'full-stack', featured: true, date: 'Since December 2026',
+    summary: 'A demo clothing marketplace with sample data, where many sellers share one shop and one checkout.',
+    image: '/work/my-clothing-home.webp', alt: 'My Clothing home page with a winter collection banner and clothing categories',
     stack: ['React', 'Redux Toolkit', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB'],
-    code: `${GITHUB}/my-clothing`, live: 'https://my-clothing1.vercel.app/', liveLabel: 'Open the front-end demo',
-    note: 'The demo online is the earlier front-end version: data stays in your browser and payments are only screens. The version with a server and database is in the code, and is not online yet.',
-    problem: 'A small clothing seller should not need to build a website to sell online, and a shopper wants one bag and one checkout. The difficult part is behind that checkout: each seller’s orders, stock and earnings have to stay separate.',
-    objectives: ['Let a customer buy from several sellers in one order.', 'Give each seller control of their own products and orders, and nobody else’s.', 'Give the admin the tools to approve sellers and settle problems.'],
-    features: ['Search, filters, bag, wishlist and guest checkout', 'Order tracking, cancelling, returns and exchanges', 'Seller area for products, stock, orders, coupons and earnings', 'Admin area for approvals, refunds, payouts and complaints', 'Cash on Delivery; online payment is built but switched off'],
-    contribution: 'This is my own project. I chose the features and the marketplace rules, and tested the buying, selling and admin flows. I used AI coding tools while building it.',
-    challenges: [
-      ['Two people, one last item', 'Checking stock and placing the order happen in one database transaction. If any item runs out, the whole order stops and nothing changes.'],
-      ['Prices a visitor could edit', 'The browser sends only product IDs and quantities. The server looks up the prices itself and refuses an order when the total has changed.'],
-      ['Sharing a discount fairly', 'Money is stored as whole paisa, so a coupon can be divided between sellers without losing a paisa to rounding.'],
+    code: `${GITHUB}/my-clothing`, live: 'https://my-clothing-demo.vercel.app', liveLabel: 'Live demo',
+    liveNote: 'The first load can take up to a minute, because the free server sleeps.',
+    note: 'This is my own demo project, not client work. The shops, products and sales are sample data, and payment is Cash on Delivery only. The login page has shared demo accounts: the demo seller and admin can look at everything but change nothing.',
+    problem: 'A small clothing seller should not need to build a website to sell online, and a shopper wants one bag and one checkout. Behind that checkout, each seller’s orders, stock and earnings have to stay separate.',
+    contribution: 'I chose the features and the marketplace rules, and tested the buying, selling and admin flows. I used AI coding tools while building it.',
+    roles: [
+      ['For customers', ['Search and filter products from every shop', 'Order from several shops at once, with or without an account', 'Track, cancel, return or exchange an order']],
+      ['For sellers', ['Apply to open a shop', 'Manage products, sizes, stock, coupons and orders', 'Follow sales and earnings, and ask for a payout']],
+      ['For the admin', ['Approve or refuse new sellers', 'Look after orders, refunds and payouts', 'Answer messages and complaints']],
+    ],
+    technology: [
+      ['Website', 'React, React Router, Redux Toolkit, Tailwind CSS and Vite'],
+      ['Server', 'Node.js and Express'],
+      ['Database', 'MongoDB with Mongoose'],
+      ['Tests', 'Vitest for the server and website, and Playwright checks in a real browser'],
+      ['Hosting', 'Website on Vercel, server on Render, database on MongoDB Atlas'],
+    ],
+    learned: [
+      ['Never trust a price from the browser', 'The server looks up every price itself, and refuses an order when the total has changed.'],
+      ['Save an order all at once', 'Taking the stock and saving the order happen in one database transaction. If an item has just been sold, nothing is saved.'],
+      ['Count money in whole paisa', 'A coupon can then be shared between sellers without losing a paisa to rounding.'],
+      ['Going online brings new problems', 'The free server sleeps when nobody visits. The website now says that it is waking up, and tries again by itself.'],
     ],
   },
   {

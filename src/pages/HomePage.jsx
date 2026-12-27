@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import ContactBand from '../components/layout/ContactBand.jsx'
-import { ButtonLink } from '../components/ui/Button.jsx'
+import { ButtonLink, buttonClass } from '../components/ui/Button.jsx'
+import ExternalLink from '../components/ui/ExternalLink.jsx'
 import SectionHeading from '../components/ui/SectionHeading.jsx'
 import SocialLinks from '../components/ui/SocialLinks.jsx'
 import { findProject, projects } from '../data/projects.js'
@@ -29,6 +30,11 @@ export default function HomePage() {
             <div>
               <p className="text-lg leading-relaxed">{main.summary}</p>
               <p className="mt-3 text-haze">{main.stack.join(', ')}</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <ExternalLink href={main.live} className={`${buttonClass('sun')} relative z-10`}>{main.liveLabel}</ExternalLink>
+                <ExternalLink href={main.code} className={`${buttonClass('line')} relative z-10`}>Code</ExternalLink>
+              </div>
+              <p className="mt-3 text-haze">{main.liveNote}</p>
             </div>
           </div>
         </article>

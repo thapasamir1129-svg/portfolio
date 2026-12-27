@@ -5,7 +5,7 @@ import StatusBadge from './StatusBadge.jsx'
 
 // The whole card opens the project. Code and demo links stay clickable above that link.
 export default function ProjectCard({ project, as: Heading = 'h2' }) {
-  const { slug, name, kind, status, summary, stack, code, live } = project
+  const { slug, name, kind, status, summary, stack, code, live, liveNote } = project
   return (
     <article className="group relative flex h-full flex-col">
       <div className="overflow-hidden rounded-lg">
@@ -20,8 +20,9 @@ export default function ProjectCard({ project, as: Heading = 'h2' }) {
       <div className="mt-auto flex flex-wrap items-center gap-x-6 pt-2">
         <span aria-hidden="true" className="link group-hover:text-cloud">View details</span>
         <ExternalLink href={live} className="link relative z-10">Live demo<span className="sr-only"> of {name}</span></ExternalLink>
-        <ExternalLink href={code} className="link relative z-10">GitHub<span className="sr-only"> code of {name}</span></ExternalLink>
+        <ExternalLink href={code} className="link relative z-10">Code<span className="sr-only"> of {name} on GitHub</span></ExternalLink>
       </div>
+      {liveNote && <p className="text-sm leading-snug text-haze">{liveNote}</p>}
     </article>
   )
 }

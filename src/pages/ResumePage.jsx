@@ -44,7 +44,8 @@ export default function ResumePage() {
                 <h3 className="text-lg text-wrap print:text-[11pt]">{p.name}, {p.kind.toLowerCase()}</h3>
                 <p className="text-dusk">{p.status}. {p.date}. {p.stack.join(', ')}</p>
                 <p className="mt-1">{p.summary}</p>
-                {p.slug === 'my-clothing' && <p className="mt-1">Splits one checkout into an order for each seller, keeps stock correct in a database transaction, and calculates every price on the server.</p>}
+                {p.slug === 'my-clothing' && <p className="mt-1">Splits one checkout into an order for each seller, keeps stock correct in a database transaction, and calculates every price on the server. Demo project with sample data; payment is Cash on Delivery only.</p>}
+                {p.slug === 'my-clothing' && <p><a href={p.live} className="resume-link">{short(p.live)}</a></p>}
                 {p.code && <a href={p.code} className="resume-link">{short(p.code)}</a>}
               </div>
             ))}

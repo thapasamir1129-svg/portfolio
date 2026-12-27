@@ -24,7 +24,7 @@ export default function OrderSplit() {
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-sm leading-relaxed text-haze">Coupon WELCOME10 takes 10% off carts of Rs. 1,000 or more. Delivery is Rs. 100, and free from Rs. 5,000.</p>
+        <p className="mt-4 text-sm leading-relaxed text-haze">Coupon WELCOME10 takes 10% off carts of Rs. 1,000 or more. Delivery in Kathmandu Valley is Rs. 100, and free from Rs. 5,000.</p>
       </fieldset>
 
       <div aria-live="polite" className="flex flex-col bg-cloud p-5 text-rock sm:p-8">
