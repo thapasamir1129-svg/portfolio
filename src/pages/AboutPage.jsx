@@ -18,7 +18,20 @@ export default function AboutPage() {
       <PageHeader title="I learn best by building">I’m Samir, a computer applications student in Nepal. I’m working towards full-stack and backend development, one real project at a time.</PageHeader>
       <section className="bg-cloud py-16 text-rock sm:py-24">
         <div className="wrap grid gap-x-16 gap-y-14 lg:grid-cols-[1fr_19rem]">
-          <div className="space-y-12">
+          <aside aria-label="Photo and education" className="grid gap-x-10 gap-y-8 self-start sm:grid-cols-[16rem_1fr] lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:grid-cols-1">
+            {/* A cut-out photo: the panel starts lower than the picture, so the head rises above it. */}
+            <div className="relative">
+              <div aria-hidden="true" className="absolute inset-x-0 top-[17%] bottom-0 rounded-2xl bg-sun" />
+              <img src="/samir-portrait.webp" width="800" height="890" alt="Samir Thapa, wearing glasses and a brown jacket" className="relative h-auto w-full rounded-b-2xl" />
+            </div>
+            <div className="self-start border-t-2 border-rock pt-6">
+              <h2 className="text-2xl">Education</h2>
+              <p className="mt-4 text-lg leading-snug font-bold">{education.degree}</p>
+              <p className="mt-2 leading-relaxed">{education.college}<br />{education.university}</p>
+              <p className="mt-2 text-dusk">Studying now</p>
+            </div>
+          </aside>
+          <div className="space-y-12 lg:col-start-1 lg:row-start-1">
             {STORY.map(([title, text]) => (
               <div key={title}>
                 <h2 className="text-2xl sm:text-3xl">{title}</h2>
@@ -26,12 +39,6 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
-          <aside aria-label="Education" className="self-start border-t-2 border-rock pt-6 lg:sticky lg:top-24">
-            <h2 className="text-2xl">Education</h2>
-            <p className="mt-4 text-lg leading-snug font-bold">{education.degree}</p>
-            <p className="mt-2 leading-relaxed">{education.college}<br />{education.university}</p>
-            <p className="mt-2 text-dusk">Studying now</p>
-          </aside>
         </div>
       </section>
       <ContactBand />
