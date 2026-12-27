@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
+/* Colours come from the hero photo: slate sky, sunlit cloud, black rock. */
 @theme {
-  --font-sans: "Inter Variable", system-ui, sans-serif;
-  --font-display: "Space Grotesk Variable", system-ui, sans-serif;
-  --color-ink: #08090d;
+  --color-rock: #010504;
+  --color-ledge: #13191f;
+  --color-dusk: #3d5061;
+  --color-haze: #a9bac7;
+  --color-cloud: #f3f0ec;
+  --color-sun: #f8bd8c;
+  --color-error: #a3271b;
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
-html { scroll-behavior: smooth; }
-body { @apply bg-ink font-sans text-zinc-300 antialiased; }
-section[id] { scroll-margin-top: 4rem; }
-
-@utility glass {
-  @apply rounded-2xl border border-white/10 bg-white/[0.035] backdrop-blur-xl;
-}
-@utility text-gradient {
-  @apply bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent;
-}
-@utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400;
-}
-@utility field {
-  @apply w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-base text-white outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/20;
+@layer base {
+  html { color-scheme: dark; scroll-padding-top: 5rem; background: var(--color-rock); }
+  body { @apply bg-rock font-sans text-cloud antialiased; overflow-x: clip; }
+  h1, h2, h3 { @apply font-bold tracking-tight text-balance; }
+  :focus-visible { outline: 3px solid var(--color-sun); outline-offset: 3px; }
+  ::selection { background: var(--color-sun); color: var(--color-rock); }
 }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .link { @apply inline-flex min-h-11 items-center font-semibold text-sun transition-colors hover:text-cloud; }
+  .link-dark { @apply inline-flex min-h-11 items-center font-bold text-rock transition-colors hover:text-dusk; }
+  .link-inline { @apply font-bold text-dusk transition-colors hover:text-rock; }
+  .resume-link { @apply inline-flex min-h-11 items-center font-semibold wrap-anywhere text-dusk hover:text-rock print:min-h-0; }
+}
+
+/* The photo fades into a painted sky, and its rock carries on across the page. */
+.hero { background: linear-gradient(#34434f, #4b6072 45%, #5a7083); }
+.hero-photo { mask-image: linear-gradient(#0000, #000 28%); }
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .hero-photo { mask-image: linear-gradient(#0000, #000 28%), linear-gradient(90deg, #0000, #000 25% 75%, #0000); mask-composite: intersect; }
+}
+@media (min-width: 64rem) {
+  .hero-photo { mask-image: linear-gradient(90deg, #0000, #000 38%); }
+}
+
+/* A short wait stays blank, so fast pages do not flash a spinner. */
+.appear-late { animation: appear 0.2s 0.3s both; }
+@keyframes appear { from { opacity: 0; } }
+
+::view-transition-group(root) { animation-duration: 0.18s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; animation-duration: 1ms !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Paper version of the resume. */
+@page { size: A4; margin: 14mm 16mm; }
+@media print {
+  html, body { background: #fff; color-scheme: light; }
+}

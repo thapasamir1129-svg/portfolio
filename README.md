@@ -1,25 +1,45 @@
-# Samir Thapa: Developer Portfolio
+# Samir Thapa: portfolio
 
-React, Tailwind CSS, Framer Motion and Lucide, built with Vite. Single page, so no router.
+A multi-page portfolio made with React, React Router, Vite and Tailwind CSS.
 
-## Run locally
     npm install
-    cp .env.example .env.local   # then add your email
-    npm run dev
+    npm run dev      # work on it
+    npm test         # quick checks of the text and data
+    npm run build    # production files in dist/
+    npm run preview  # look at the production files
 
-## Finish these before sharing
-- `.env.local` and Vercel Environment Variables: `VITE_CONTACT_EMAIL`, `VITE_LINKEDIN_URL`, and optionally `VITE_WEB3FORMS_KEY`
-- `src/data/site.js`: `photo`, `cv`, and each project's `screenshot`, `github`, `live`, `tech`
-- Check that project descriptions and skill levels are accurate
-- `index.html`: use the full URL for `og:image` once deployed
+## Update it
 
-Put images and your CV in `public/` and reference them as `/filename`.
+- **Contact details and links:** `src/data/site.js`. Fields left as `''` are hidden.
+- **Projects:** `src/data/projects.js`. Pictures go in `public/work/`, 1440 x 900.
+- **Skills and journey:** `src/data/skills.js` and `src/data/journey.js`.
+- **Page titles and descriptions:** `src/data/pages.js`.
+- **Longer text:** the page files in `src/pages/`.
+
+The cart demo's items and rules are in `src/features/projects/splitCart.js`. They copy My Clothing's checkout, so change both together.
+
+## Resume PDF and link preview picture
+
+Both are made from the site itself. After changing the resume, projects, skills or the top of the home page, run:
+
+    npm install --no-save playwright-core axe-core sharp
+    npm run build
+    node tests/browser/make-files.mjs
+    npm run build
 
 ## Contact form
-Without a Web3Forms key, the form opens the visitor's email app. With a free key from
-https://web3forms.com, messages are delivered to your inbox. Redeploy after changing variables.
 
-## Deploy to Vercel
-Push this folder to GitHub, import it at https://vercel.com/new (Vite is detected), add the variables, deploy.
+Copy `.env.example` to `.env.local` and add a Web3Forms key. Without a key the form is hidden and only the contact links show.
+On the hosting service, set `VITE_WEB3FORMS_KEY` too.
 
-`lucide-react` is pinned to 0.460.0 for its GitHub and LinkedIn icons.
+## Browser checks
+
+These open the built site in Chrome. In Git Bash:
+
+    npm install --no-save playwright-core axe-core sharp
+    npm run build
+    VITE_WEB3FORMS_KEY=test-key npx vite build --outDir tests/browser/withkey
+    mkdir -p tests/browser/shots
+    node tests/browser/audit.mjs
+    node tests/browser/flows.mjs
+    node tests/browser/shots.mjs

@@ -1,5 +1,7 @@
 node_modules
 dist
-dist-preview
 .env
 .env.local
+.vercel
+tests/browser/shots
+tests/browser/withkey
